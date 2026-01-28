@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛАДА‑РЕНО – Специализированный автосервис</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* ---------- Переменные ---------- */
+        :root {
+            --blue-1: #1e3a8a;      /* Темно‑синий */
+            --blue-2: #3b82f6;      /* Ярко‑синий */
+            --gray-1: #f5f5f5;      /* Светло‑серый фон */
+            --gray-2: #e5e7eb;      /* Серый для карточек */
+            --gray-3: #6b7280;      /* Текст‑серая */
+            --white: #ffffff;
+            --max-width: 1200px;
+            --transition: .3s ease;
+        }
+
+        /* ---------- Общие стили ---------- */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-3);
+            background: var(--gray-1);
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ---------- Шапка (sticky navigation) ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+            z-index: 1000;
+        }
+        .nav {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+        }
+        .nav .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--blue-1);
+        }
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .nav ul li a {
+            font-weight: 500;
+            color: var(--gray-3);
+            transition: var(--transition);
+        }
+        .nav ul li a:hover {
+            color: var(--blue-2);
+        }
+
+        /* ---------- Главный блок (Hero) ----------
+           Фоновое изображение задаётся через CSS, а не через <img>.
+           overlay делает текст читаемым на любой картинке. */
+        .hero {
+            position: relative;
+            background-image: url('https://bestznak.ru/content/front/insurance_tmp1/images/sites_pages_photos/5/33/c53f53c-b.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 1rem 8rem;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.45);
+            z-index: 0;
+        }
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 8vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,.6);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            text-shadow: 0 1px 3px rgba(0,0,0,.5);
+        }
+        .hero .cta {
+            display: inline-block;
+            background: var(--white);
+            color: var(--blue-1);
+            padding: 0.9rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: var(--transition);
+            text-shadow: none;
+        }
+        .hero .cta:hover {
+            background: var(--gray-2);
+            transform: translateY(-3px);
+        }
+
+        /* ---------- Секция "О компании" ---------- */
+        .about {
+            max-width: var(--max-width);
+            /* Уменьшили отрицательный отступ, чтобы появился визуальный промежуток
+               между блоком hero и заголовком "О компании". */
+            margin: -2rem auto 4rem;
+            background: var(--white);
+            border-radius: 0.8rem;
+            padding: 3rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+        }
+        .about h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 1.5rem;
+        }
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ---------- Секция услуг ---------- */
+        .services {
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        .services h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 2rem;
+        }
+        .service-list {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: 0.8rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 16px rgba(0,0,0,.12);
+        }
+        .service-card img {
+            height: 180px;               /* фиксированная высота, чтобы карточки имели одинаковый размер */
+            width: 100%;                 /* гарантируем, что изображение растянется по всей ширине */
+            object-fit: cover;           /* сохраняем пропорции и обрезаем лишнее */
+        }
+        .service-card .content {
+            padding: 1.2rem;
+            flex-grow: 1;
+        }
+        .service-card h3 {
+            margin-bottom: 0.6rem;
+            color: var(--blue-1);
+        }
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gray-3);
+        }
+
+        /* ---------- Секция контактов ---------- */
+        .contact {
+            background: var(--blue-2);
+            color: var(--white);
+            padding: 4rem 1rem;
+        }
+        .contact .inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .contact h2 {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .contact .info {
+            flex: 1 1 260px;
+        }
+        .contact .info h3 {
+            margin-bottom: 0.5rem;
+        }
+        .contact .info p,
+        .contact .info a {
+            margin-bottom: 0.4rem;
+            color: var(--white);
+        }
+        .contact .info a:hover {
+            text-decoration: underline;
+        }
+        .contact .map {
+            flex: 1 1 260px;
+            min-height: 250px;
+            border: 2px solid var(--white);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .contact .map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ---------- Подвал ---------- */
+        footer {
+            background: var(--blue-1);
+            color: var(--white);
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Адаптивность ---------- */
+        @media (max-width: 768px) {
+            .nav ul { gap: 1rem; }
+            .hero { padding: 5rem 1rem 6rem; }
+            .about { margin-top: -1rem; padding: 2rem 1.5rem; }
+            .contact .inner { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Навигация -->
+<header>
+    <nav class="nav" role="navigation" aria-label="Главное меню">
+        <div class="logo">ЛАДА‑РЕНО</div>
+        <ul>
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#about">О компании</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Главный блок -->
+<section id="hero" class="hero">
+    <h1>Ваш автомобиль – в надежных руках!</h1>
+    <p>Профессиональный автосервис «ЛАДА‑РЕНО». Качество, которое вы заслуживаете.</p>
+    <a href="#contact" class="cta">Записаться онлайн</a>
+</section>
+
+<!-- О компании -->
+<section id="about" class="about">
+    <h2>О компании</h2>
+    <p>
+        С 2005 года автосервис «ЛАДА‑РЕНО» обслуживает автомобили всех марок в городе.
+        Мы начинали как небольшая мастерская, а сегодня – это современный центр
+        технического обслуживания, где работают только сертифицированные специалисты.
+        Наша миссия – обеспечить безопасность и комфорт каждому клиенту,
+        используя новейшее оборудование и оригинальные запчасти.
+    </p>
+</section>
+
+<!-- Услуги -->
+<section id="services" class="services">
+    <h2>Наши услуги</h2>
+    <div class="service-list">
+        <!-- Услуга 1 -->
+        <div class="service-card">
+            <img src="https://avatars.mds.yandex.net/get-altay/4581272/2a0000017a7af08a6ed30ebdb86bcd517556/XXL_height"
+                 alt="Диагностика">
+            <div class="content">
+                <h3>Компьютерная диагностика</h3>
+                <p>Быстрое выявление неисправностей с помощью современного диагностического оборудования.</p>
+            </div>
+        </div>
+        <!-- Услуга 2 -->
+        <div class="service-card">
+            <img src="https://cdn.shopify.com/s/files/1/0581/4691/4470/files/nt604_elite_ABS_system.jpg?v=1722068713"
+                 alt="Тормозная система">
+            <div class="content">
+                <h3>Тормозная система</h3>
+                <p>Профессиональная проверка, замена колодок и ремонт тормозных механизмов.</p>
+            </div>
+        </div>
+        <!-- Услуга 3 -->
+        <div class="service-card">
+            <img src="https://avatars.mds.yandex.net/i?id=7ded0386d6624af51b31774630d67d9d_l-4568431-images-thumbs&n=13"
+                 alt="Кузовной ремонт">
+            <div class="content">
+                <h3>Кузовной ремонт</h3>
+                <p>Восстановление формы, покраска и устранение следов аварийного воздействия.</p>
+            </div>
+        </div>
+        <!-- Услуга 4 -->
+        <div class="service-card">
+            <img src="https://avatars.mds.yandex.net/get-ydo/4219998/2a00000188ece4abf5447484658585535d03/diploma"
+                 alt="Сервис кондиционеров">
+            <div class="content">
+                <h3>Обслуживание кондиционеров</h3>
+                <p>Заправка, чистка и проверка систем климат‑контроля для вашего комфорта.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section id="contact" class="contact">
+    <div class="inner">
+        <h2>Свяжитесь с нами</h2>
+
+        <div class="info">
+            <h3>Часы работы</h3>
+            <p>Пн‑Пт: 08:00 – 19:00</p>
+            <p>Сб: 09:00 – 16:00</p>
+            <p>Вс: выходной</p>
+
+            <h3>Контакты</h3>
+            <p>Телефон: <a href="tel:+74951234567">+7 (495) 123‑45‑67</a></p>
+            <p>E‑mail: <a href="mailto:info@lada-reno.ru">info@lada-reno.ru</a></p>
+        </div>
+
+        <div class="map">
+            <iframe src="https://yandex.ru/map-widget/v1/-/CCUeVnD2ZB" allowfullscreen title="Карта автосервиса ЛАДА‑РЕНО"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- Подвал -->
+<footer>
+    © 2026 ЛАДА‑РЕНО. Все права защищены.
+</footer>
+
+</body>
+</html>
