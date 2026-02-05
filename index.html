@@ -198,66 +198,23 @@
             color: var(--blue-1);
         }
 
-        /* ---------- Преимущества (список) ---------- */
-        .advantages {
-            max-width: var(--max-width);
-            margin: 6rem auto;
-            padding: 0 1rem;
-        }
-        .advantages h2 {
-            text-align: center;
-            color: var(--dark-text);
-            font-size: 2.2rem;
-            margin-bottom: 3rem;
-        }
-        .advantages-single {
-            background: var(--dark-card);
-            border-radius: 1rem;
-            padding: 3rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,.2);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .advantages-list {
-            list-style: none;
-        }
-        .advantages-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(255,255,255,.1);
-            font-size: 1.1rem;
-            color: var(--dark-text);
-        }
-        .advantages-list li:last-child {
-            border-bottom: none;
-        }
-        .advantages-list li span:first-child {
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-        .advantages-list li span:last-child {
-            color: var(--dark-text-muted);
-        }
-
-        /* ---------- О компании (с фоном) ---------- */
+        /* ---------- О компании (с фоном, ярче и менее размыто) ---------- */
         .about {
             position: relative;
             background-image: url('О компании.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            margin: -3rem auto 6rem;
+            margin: 0 auto 6rem;
             padding: 6rem 2rem;
         }
         .about::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 0;
         }
         .about > * {
@@ -280,6 +237,32 @@
             line-height: 1.9;
             color: var(--white);
             text-shadow: 0 1px 2px rgba(0,0,0,.2);
+            margin-bottom: 1.5rem;
+        }
+        .about-advantages {
+            margin-top: 3rem;
+            text-align: left;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem 2.5rem;
+            border-radius: 1rem;
+        }
+        .about-advantages h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .about-advantages ul {
+            list-style: none;
+        }
+        .about-advantages li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+            color: var(--dark-text);
+            font-size: 1.05rem;
+        }
+        .about-advantages li:last-child {
+            border-bottom: none;
         }
 
         /* ---------- Услуги ---------- */
@@ -786,8 +769,9 @@
             .about { margin-top: 0; padding: 4rem 1.5rem; }
             .contact .inner { flex-direction: column; align-items: stretch; }
             .nav .phone-btn { display: none; }
-            .advantages-single { padding: 2rem; }
-            .advantages-list li { font-size: 1rem; flex-direction: column; gap: 0.5rem; }
+            .about-content { padding: 0; }
+            .about-advantages { padding: 1.5rem; }
+            .about-advantages li { font-size: 0.95rem; }
             
             .burger {
                 display: flex;
@@ -832,7 +816,7 @@
         </button>
         <ul class="nav-links">
             <li><a href="#hero">Главная</a></li>
-            <li><a href="#advantages">Преимущества</a></li>
+            <li><a href="#about">О компании</a></li>
             <li><a href="#services">Услуги</a></li>
             <li><a href="#prices">Цены</a></li>
             <li><a href="#promo">Акции</a></li>
@@ -851,32 +835,7 @@
     <a href="tel:+74951234567" class="cta cta-outline" data-aos="fade-up" data-aos-delay="100">Позвонить сейчас</a>
 </section>
 
-<!-- Преимущества (один модуль со списком) -->
-<section id="advantages" class="advantages">
-    <h2 data-aos="fade-up">Почему выбирают нас</h2>
-    <div class="advantages-single" data-aos="fade-up">
-        <ul class="advantages-list">
-            <li>
-                <span>🛠️</span>
-                <span>Опыт с 2005 года — более 18 лет успешной работы на рынке автосервисных услуг</span>
-            </li>
-            <li>
-                <span>👨‍🔧</span>
-                <span>Сертифицированные мастера — квалифицированные специалисты с профессиональным образованием</span>
-            </li>
-            <li>
-                <span>🛡️</span>
-                <span>Гарантия на работы — официальная гарантия от 6 месяцев до 1 года на все виды работ</span>
-            </li>
-            <li>
-                <span>⚙️</span>
-                <span>Современное оборудование — новейшее диагностическое и ремонтное оборудование</span>
-            </li>
-        </ul>
-    </div>
-</section>
-
-<!-- О компании (с фоном и размытием) -->
+<!-- О компании (с преимуществами) -->
 <section id="about" class="about">
     <div class="about-content">
         <h2 data-aos="fade-up">О компании</h2>
@@ -887,6 +846,16 @@
             Наша миссия – обеспечить безопасность и комфорт каждому клиенту,
             используя новейшее оборудование и оригинальные запчасти.
         </p>
+        
+        <div class="about-advantages" data-aos="fade-up" data-aos-delay="200">
+            <h3>Почему выбирают нас</h3>
+            <ul>
+                <li>Опыт с 2005 года — более 18 лет успешной работы на рынке автосервисных услуг</li>
+                <li>Сертифицированные мастера — квалифицированные специалисты с профессиональным образованием</li>
+                <li>Гарантия на работы — официальная гарантия от 6 месяцев до 1 года на все виды работ</li>
+                <li>Современное оборудование — новейшее диагностическое и ремонтное оборудование</li>
+            </ul>
+        </div>
     </div>
 </section>
 
