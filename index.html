@@ -78,6 +78,20 @@
         .nav ul li a:hover {
             color: var(--blue-2);
         }
+        .nav .phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--blue-2);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .nav .phone-btn:hover {
+            background: var(--blue-1);
+        }
 
         /* ---------- Бургер меню ---------- */
         .burger {
@@ -152,10 +166,20 @@
             font-weight: 600;
             transition: var(--transition);
             text-shadow: none;
+            margin: 0.5rem;
         }
         .hero .cta:hover {
             background: var(--gray-2);
             transform: translateY(-3px);
+        }
+        .hero .cta-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+        .hero .cta-outline:hover {
+            background: var(--white);
+            color: var(--blue-1);
         }
 
         /* ---------- Секция преимуществ ---------- */
@@ -267,6 +291,115 @@
             font-size: 0.95rem;
             color: var(--gray-3);
         }
+        .service-card .price {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--blue-2);
+        }
+
+        /* ---------- Прайс-лист ---------- */
+        .prices {
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        .prices h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 2.5rem;
+        }
+        .price-table {
+            background: var(--white);
+            border-radius: 0.8rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+        }
+        .price-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-2);
+            align-items: center;
+        }
+        .price-row:last-child {
+            border-bottom: none;
+        }
+        .price-row:hover {
+            background: var(--gray-1);
+        }
+        .price-row .service-name {
+            font-weight: 500;
+            color: var(--blue-1);
+        }
+        .price-row .service-desc {
+            font-size: 0.85rem;
+            color: var(--gray-3);
+            margin-top: 0.3rem;
+        }
+        .price-row .price-value {
+            font-weight: 600;
+            color: var(--blue-2);
+            white-space: nowrap;
+        }
+        .price-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-3);
+        }
+
+        /* ---------- Галерея работ ---------- */
+        .gallery {
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        .gallery h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 2.5rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 0.8rem;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay span {
+            color: var(--white);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--white);
+            border-radius: 0.5rem;
+        }
 
         /* ---------- Секция отзывов ---------- */
         .reviews {
@@ -325,6 +458,64 @@
             line-height: 1.6;
             color: var(--gray-3);
             font-style: italic;
+        }
+
+        /* ---------- FAQ секция ---------- */
+        .faq {
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        .faq h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 2.5rem;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--white);
+            border-radius: 0.8rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+        }
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            color: var(--blue-1);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .faq-question:hover {
+            background: var(--gray-1);
+        }
+        .faq-question::after {
+            content: "+";
+            font-size: 1.5rem;
+            color: var(--blue-2);
+            transition: var(--transition);
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .3s ease;
+        }
+        .faq-answer p {
+            padding: 0 1.5rem 1.2rem;
+            color: var(--gray-3);
+            line-height: 1.6;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
         }
 
         /* ---------- Секция формы записи ---------- */
@@ -449,6 +640,26 @@
         .contact .info a:hover {
             text-decoration: underline;
         }
+        .contact .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .contact .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        .contact .social-links a:hover {
+            background: rgba(255,255,255,.3);
+            transform: translateY(-3px);
+        }
         .contact .map {
             flex: 1 1 260px;
             min-height: 250px;
@@ -467,8 +678,28 @@
             background: var(--blue-1);
             color: var(--white);
             text-align: center;
-            padding: 1rem;
+            padding: 1.5rem;
             font-size: 0.9rem;
+        }
+        footer .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        footer .social-footer a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        footer .social-footer a:hover {
+            background: rgba(255,255,255,.2);
         }
 
         /* ---------- Адаптивность ---------- */
@@ -477,6 +708,7 @@
             .hero { padding: 5rem 1rem 6rem; }
             .about { margin-top: -1rem; padding: 2rem 1.5rem; }
             .contact .inner { flex-direction: column; align-items: stretch; }
+            .nav .phone-btn { display: none; }
             
             /* Мобильное меню */
             .burger {
@@ -514,6 +746,7 @@
 <header>
     <nav class="nav" role="navigation" aria-label="Главное меню">
         <div class="logo">ЛАДА‑РЕНО</div>
+        <a href="tel:+74951234567" class="phone-btn">📞 +7 (495) 123‑45‑67</a>
         <button class="burger" aria-label="Открыть меню" aria-expanded="false">
             <span></span>
             <span></span>
@@ -521,8 +754,12 @@
         </button>
         <ul class="nav-links">
             <li><a href="#hero">Главная</a></li>
-            <li><a href="#about">О компании</a></li>
+            <li><a href="#advantages">Преимущества</a></li>
             <li><a href="#services">Услуги</a></li>
+            <li><a href="#prices">Цены</a></li>
+            <li><a href="#gallery">Работы</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Контакты</a></li>
         </ul>
     </nav>
@@ -533,6 +770,7 @@
     <h1>Ваш автомобиль – в надежных руках!</h1>
     <p>Профессиональный автосервис «ЛАДА‑РЕНО». Качество, которое вы заслуживаете.</p>
     <a href="#booking" class="cta">Записаться онлайн</a>
+    <a href="tel:+74951234567" class="cta cta-outline">Позвонить сейчас</a>
 </section>
 
 <!-- Секция преимуществ -->
@@ -617,6 +855,93 @@
     </div>
 </section>
 
+<!-- Прайс-лист -->
+<section id="prices" class="prices">
+    <h2>Цены на услуги</h2>
+    <div class="price-table">
+        <div class="price-row">
+            <div>
+                <div class="service-name">Компьютерная диагностика</div>
+                <div class="service-desc">Полная диагностика всех систем автомобиля</div>
+            </div>
+            <div class="price-value">от 1 500 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Замена масла и фильтров</div>
+                <div class="service-desc">Масло, фильтр масляный, воздушный, салонный</div>
+            </div>
+            <div class="price-value">от 2 000 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Замена тормозных колодок</div>
+                <div class="service-desc">Передние или задние колодки</div>
+            </div>
+            <div class="price-value">от 3 500 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Обслуживание кондиционера</div>
+                <div class="service-desc">Заправка, дезинфекция, проверка</div>
+            </div>
+            <div class="price-value">от 2 500 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Регулировка развал-схождения</div>
+                <div class="service-desc">На современном 3D-стенде</div>
+            </div>
+            <div class="price-value">от 4 000 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Кузовной ремонт</div>
+                <div class="service-desc">Восстановление геометрии, покраска</div>
+            </div>
+            <div class="price-value">от 15 000 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Техническое обслуживание</div>
+                <div class="service-desc">ТО-1, ТО-2, комплексное ТО</div>
+            </div>
+            <div class="price-value">от 5 000 ₽</div>
+        </div>
+        <div class="price-row">
+            <div>
+                <div class="service-name">Ремонт подвески</div>
+                <div class="service-desc">Амортизаторы, шаровые, рычаги</div>
+            </div>
+            <div class="price-value">от 4 500 ₽</div>
+        </div>
+    </div>
+    <p class="price-note">* Точная стоимость определяется после осмотра автомобиля. Возможны скидки для постоянных клиентов.</p>
+</section>
+
+<!-- Галерея работ -->
+<section id="gallery" class="gallery">
+    <h2>Наши работы</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://avatars.mds.yandex.net/get-altay/4581272/2a0000017a7af08a6ed30ebdb86bcd517556/XXL_height" alt="Работа 1">
+            <div class="gallery-overlay"><span>Смотреть</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://cdn.shopify.com/s/files/1/0581/4691/4470/files/nt604_elite_ABS_system.jpg?v=1722068713" alt="Работа 2">
+            <div class="gallery-overlay"><span>Смотреть</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://avatars.mds.yandex.net/i?id=7ded0386d6624af51b31774630d67d9d_l-4568431-images-thumbs&n=13" alt="Работа 3">
+            <div class="gallery-overlay"><span>Смотреть</span></div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://avatars.mds.yandex.net/get-ydo/4219998/2a00000188ece4abf5447484658585535d03/diploma" alt="Работа 4">
+            <div class="gallery-overlay"><span>Смотреть</span></div>
+        </div>
+    </div>
+</section>
+
 <!-- Отзывы клиентов -->
 <section id="reviews" class="reviews">
     <h2>Отзывы наших клиентов</h2>
@@ -653,6 +978,33 @@
             </div>
             <div class="review-stars">★★★★☆</div>
             <p class="review-text">"Хороший сервис, делал кузовной ремонт после ДТП. Работой доволен, цвет подобрали идеально. Единственное - пришлось подождать запись на пару дней."</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ секция -->
+<section id="faq" class="faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq-list">
+        <div class="faq-item">
+            <div class="faq-question">Сколько времени занимает компьютерная диагностика?</div>
+            <div class="faq-answer"><p>Компьютерная диагностика занимает от 30 минут до 1 часа в зависимости от сложности выявленных неисправностей. Мы всегда называем точное время после первичного осмотра.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Какие марки автомобилей вы обслуживаете?</div>
+            <div class="faq-answer"><p>Мы обслуживаем автомобили всех марок — отечественные и иномарки. Наши специалисты имеют опыт работы с LADA, Renault, Hyundai, Kia, Volkswagen, Toyota и многими другими брендами.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Какая гарантия на выполняемые работы?</div>
+            <div class="faq-answer"><p>Мы предоставляем гарантию от 6 месяцев до 1 года на все виды работ в зависимости от их сложности. Гарантийные случаи устраняем бесплатно.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Можно ли оплатить картой?</div>
+            <div class="faq-answer"><p>Да, мы принимаем оплату наличными и банковскими картами. Также возможна безналичная оплата для юридических лиц.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Нужна ли предварительная запись?</div>
+            <div class="faq-answer"><p>Да, мы рекомендуем записываться заранее, чтобы мы могли подготовить необходимые запчасти и мастера. Записаться можно по телефону или через форму на сайте.</p></div>
         </div>
     </div>
 </section>
@@ -719,6 +1071,12 @@
             <h3>Контакты</h3>
             <p>Телефон: <a href="tel:+74951234567">+7 (495) 123‑45‑67</a></p>
             <p>E‑mail: <a href="mailto:info@lada-reno.ru">info@lada-reno.ru</a></p>
+            
+            <div class="social-links">
+                <a href="https://wa.me/74951234567" title="WhatsApp" aria-label="WhatsApp">💬</a>
+                <a href="https://t.me/lada_reno" title="Telegram" aria-label="Telegram">✈️</a>
+                <a href="https://vk.com/lada_reno" title="VK" aria-label="VK">VK</a>
+            </div>
         </div>
 
         <div class="map">
@@ -729,7 +1087,12 @@
 
 <!-- Подвал -->
 <footer>
-    © 2026 ЛАДА‑РЕНО. Все права защищены.
+    <div class="social-footer">
+        <a href="https://wa.me/74951234567" title="WhatsApp" aria-label="WhatsApp">💬</a>
+        <a href="https://t.me/lada_reno" title="Telegram" aria-label="Telegram">✈️</a>
+        <a href="https://vk.com/lada_reno" title="VK" aria-label="VK">VK</a>
+    </div>
+    <p>© 2026 ЛАДА‑РЕНО. Все права защищены.</p>
 </footer>
 
 <script>
@@ -744,7 +1107,6 @@
         burger.setAttribute('aria-expanded', expanded);
     });
     
-    // Закрытие меню при клике на ссылку
     navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             burger.classList.remove('active');
@@ -773,12 +1135,26 @@
     // Обработка формы
     document.getElementById('bookingForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        
-        // Здесь можно добавить отправку на сервер
-        // Пока просто показываем сообщение об успехе
-        
         document.getElementById('bookingForm').style.display = 'none';
         document.getElementById('formSuccess').classList.add('show');
+    });
+
+    // FAQ аккордеон
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const item = question.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Закрыть все другие элементы
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            // Открыть текущий если он был неактивен
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
     });
 </script>
 
