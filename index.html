@@ -19,30 +19,139 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <style>
         /* ---------- Переменные ---------- */
         :root {
-            --blue-1: #1e3a8a;      /* Темно‑синий */
-            --blue-2: #3b82f6;      /* Ярко‑синий */
-            --gray-1: #f5f5f5;      /* Светло‑серый фон */
-            --gray-2: #e5e7eb;      /* Серый для карточек */
-            --gray-3: #6b7280;      /* Текст‑серая */
+            --blue-1: #1e3a8a;
+            --blue-2: #3b82f6;
+            --gray-1: #f5f5f5;
+            --gray-2: #e5e7eb;
+            --gray-3: #6b7280;
             --white: #ffffff;
             --max-width: 1200px;
             --transition: .3s ease;
+            
+            /* Тёмная тема */
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-text: #e2e8f0;
+            --dark-text-muted: #94a3b8;
+        }
+
+        /* ---------- Тёмная тема ---------- */
+        body.dark-theme {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        body.dark-theme .nav,
+        body.dark-theme .advantage-card,
+        body.dark-theme .about,
+        body.dark-theme .service-card,
+        body.dark-theme .price-table,
+        body.dark-theme .review-card,
+        body.dark-theme .faq-item,
+        body.dark-theme .booking,
+        body.dark-theme .promo-card {
+            background: var(--dark-card);
+        }
+        body.dark-theme .nav ul li a,
+        body.dark-theme .price-row .service-name,
+        body.dark-theme .review-author,
+        body.dark-theme .faq-question,
+        body.dark-theme .form-group label,
+        body.dark-theme .advantage-card h3,
+        body.dark-theme .service-card h3,
+        body.dark-theme .prices h2,
+        body.dark-theme .about h2,
+        body.dark-theme .services h2,
+        body.dark-theme .reviews h2,
+        body.dark-theme .faq h2,
+        body.dark-theme .booking h2,
+        body.dark-theme .promo h2,
+        body.dark-theme .nav .logo {
+            color: var(--dark-text);
+        }
+        body.dark-theme .nav {
+            background: var(--dark-card);
+        }
+        body.dark-theme .price-row,
+        body.dark-theme .faq-item {
+            border-color: rgba(255,255,255,.1);
+        }
+        body.dark-theme .price-row:hover {
+            background: rgba(255,255,255,.05);
+        }
+        body.dark-theme .review-text,
+        body.dark-theme .price-row .service-desc,
+        body.dark-theme .advantage-card p,
+        body.dark-theme .service-card p,
+        body.dark-theme .faq-answer p,
+        body.dark-theme .form-success,
+        body.dark-theme .price-note {
+            color: var(--dark-text-muted);
+        }
+        body.dark-theme .burger span {
+            background: var(--dark-text);
+        }
+        body.dark-theme .nav ul.nav-links {
+            background: var(--dark-card);
+        }
+        body.dark-theme .nav ul.nav-links li a {
+            color: var(--dark-text);
+        }
+        body.dark-theme .form-group input,
+        body.dark-theme .form-group select,
+        body.dark-theme .form-group textarea {
+            background: var(--dark-bg);
+            border-color: rgba(255,255,255,.2);
+            color: var(--dark-text);
+        }
+        body.dark-theme .review-avatar {
+            background: var(--blue-2);
+        }
+        body.dark-theme .faq-question:hover {
+            background: rgba(255,255,255,.05);
+        }
+
+        /* ---------- Переключатель темы ---------- */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--blue-2);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,.2);
+            transition: var(--transition);
+        }
+        .theme-toggle:hover {
+            transform: scale(1.1);
         }
 
         /* ---------- Общие стили ---------- */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            line-height: 1.6;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
             color: var(--gray-3);
             background: var(--gray-1);
+            font-size: 16px;
         }
-        a { text-decoration: none; color: inherit; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
         img { max-width: 100%; display: block; }
+        h1, h2, h3, h4 { line-height: 1.3; font-weight: 700; }
+        p { line-height: 1.7; }
 
         /* ---------- Шапка (sticky navigation) ---------- */
         header {
@@ -61,9 +170,10 @@
             padding: 1rem 1.5rem;
         }
         .nav .logo {
-            font-size: 1.4rem;
-            font-weight: bold;
+            font-size: 1.6rem;
+            font-weight: 800;
             color: var(--blue-1);
+            letter-spacing: -0.5px;
         }
         .nav ul {
             list-style: none;
@@ -71,7 +181,8 @@
             gap: 2rem;
         }
         .nav ul li a {
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.95rem;
             color: var(--gray-3);
             transition: var(--transition);
         }
@@ -84,13 +195,15 @@
             gap: 0.5rem;
             background: var(--blue-2);
             color: var(--white);
-            padding: 0.6rem 1.2rem;
-            border-radius: 0.5rem;
-            font-weight: 500;
+            padding: 0.7rem 1.3rem;
+            border-radius: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
             transition: var(--transition);
         }
         .nav .phone-btn:hover {
             background: var(--blue-1);
+            transform: translateY(-2px);
         }
 
         /* ---------- Бургер меню ---------- */
@@ -98,8 +211,8 @@
             display: none;
             flex-direction: column;
             justify-content: space-around;
-            width: 30px;
-            height: 24px;
+            width: 32px;
+            height: 26px;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -133,13 +246,13 @@
             background-repeat: no-repeat;
             color: var(--white);
             text-align: center;
-            padding: 6rem 1rem 8rem;
+            padding: 8rem 1rem 10rem;
         }
         .hero::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: rgba(0,0,0,.45);
+            background: rgba(0,0,0,.5);
             z-index: 0;
         }
         .hero > * {
@@ -147,30 +260,35 @@
             z-index: 1;
         }
         .hero h1 {
-            font-size: clamp(2.2rem, 8vw, 4rem);
-            margin-bottom: 1rem;
-            text-shadow: 0 2px 4px rgba(0,0,0,.6);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,.3);
         }
         .hero p {
             font-size: 1.3rem;
-            margin-bottom: 2rem;
-            line-height: 1.5;
-            text-shadow: 0 1px 3px rgba(0,0,0,.5);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
         }
         .hero .cta {
             display: inline-block;
             background: var(--white);
             color: var(--blue-1);
-            padding: 0.9rem 2rem;
-            border-radius: 0.5rem;
-            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border-radius: 0.6rem;
+            font-weight: 700;
+            font-size: 1.05rem;
             transition: var(--transition);
             text-shadow: none;
             margin: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
         }
         .hero .cta:hover {
             background: var(--gray-2);
             transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,.3);
         }
         .hero .cta-outline {
             background: transparent;
@@ -185,139 +303,145 @@
         /* ---------- Секция преимуществ ---------- */
         .advantages {
             max-width: var(--max-width);
-            margin: 4rem auto;
+            margin: 6rem auto;
             padding: 0 1rem;
         }
         .advantages h2 {
             text-align: center;
             color: var(--blue-1);
-            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
         }
         .advantages-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 2rem;
         }
         .advantage-card {
             background: var(--white);
-            border-radius: 0.8rem;
-            padding: 2rem 1.5rem;
+            border-radius: 1rem;
+            padding: 2.5rem 2rem;
             text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
             transition: var(--transition);
         }
         .advantage-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 16px rgba(0,0,0,.12);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.15);
         }
         .advantage-card .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
         }
         .advantage-card h3 {
             color: var(--blue-1);
-            margin-bottom: 0.8rem;
-            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
         }
         .advantage-card p {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: var(--gray-3);
         }
 
         /* ---------- Секция "О компании" ---------- */
         .about {
             max-width: var(--max-width);
-            margin: -2rem auto 4rem;
+            margin: -3rem auto 6rem;
             background: var(--white);
-            border-radius: 0.8rem;
-            padding: 3rem 2rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+            border-radius: 1rem;
+            padding: 4rem 3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08);
         }
         .about h2 {
             text-align: center;
             color: var(--blue-1);
+            font-size: 2.2rem;
             margin-bottom: 1.5rem;
         }
         .about p {
             max-width: 800px;
             margin: 0 auto;
-            font-size: 1rem;
-            line-height: 1.8;
+            font-size: 1.1rem;
+            line-height: 1.9;
         }
 
         /* ---------- Секция услуг ---------- */
         .services {
             max-width: var(--max-width);
-            margin: 4rem auto;
+            margin: 6rem auto;
             padding: 0 1rem;
         }
         .services h2 {
             text-align: center;
             color: var(--blue-1);
-            margin-bottom: 2rem;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
         }
         .service-list {
             display: grid;
             gap: 2rem;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         }
         .service-card {
             background: var(--white);
-            border-radius: 0.8rem;
+            border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
             transition: var(--transition);
             display: flex;
             flex-direction: column;
         }
         .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 6px 16px rgba(0,0,0,.12);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
         }
         .service-card img {
-            height: 180px;
+            height: 200px;
             width: 100%;
             object-fit: cover;
         }
         .service-card .content {
-            padding: 1.2rem;
+            padding: 1.5rem;
             flex-grow: 1;
         }
         .service-card h3 {
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.8rem;
             color: var(--blue-1);
+            font-size: 1.25rem;
         }
         .service-card p {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: var(--gray-3);
         }
         .service-card .price {
-            margin-top: 1rem;
-            font-weight: 600;
+            margin-top: 1.2rem;
+            font-weight: 700;
             color: var(--blue-2);
+            font-size: 1.1rem;
         }
 
         /* ---------- Прайс-лист ---------- */
         .prices {
             max-width: var(--max-width);
-            margin: 4rem auto;
+            margin: 6rem auto;
             padding: 0 1rem;
         }
         .prices h2 {
             text-align: center;
             color: var(--blue-1);
-            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
         }
         .price-table {
             background: var(--white);
-            border-radius: 0.8rem;
+            border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
         }
         .price-row {
             display: grid;
             grid-template-columns: 1fr auto;
-            padding: 1rem 1.5rem;
+            padding: 1.3rem 2rem;
             border-bottom: 1px solid var(--gray-2);
             align-items: center;
         }
@@ -328,100 +452,112 @@
             background: var(--gray-1);
         }
         .price-row .service-name {
-            font-weight: 500;
+            font-weight: 600;
             color: var(--blue-1);
+            font-size: 1.05rem;
         }
         .price-row .service-desc {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--gray-3);
             margin-top: 0.3rem;
         }
         .price-row .price-value {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--blue-2);
+            font-size: 1.1rem;
             white-space: nowrap;
         }
         .price-note {
             text-align: center;
             margin-top: 1.5rem;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--gray-3);
         }
 
-        /* ---------- Галерея работ ---------- */
-        .gallery {
+        /* ---------- Секция акций ---------- */
+        .promo {
             max-width: var(--max-width);
-            margin: 4rem auto;
+            margin: 6rem auto;
             padding: 0 1rem;
         }
-        .gallery h2 {
+        .promo h2 {
             text-align: center;
             color: var(--blue-1);
-            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
         }
-        .gallery-grid {
+        .promo-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
         }
-        .gallery-item {
+        .promo-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
             position: relative;
-            border-radius: 0.8rem;
             overflow: hidden;
-            aspect-ratio: 4/3;
-            cursor: pointer;
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
             transition: var(--transition);
         }
-        .gallery-item:hover img {
-            transform: scale(1.1);
+        .promo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.15);
         }
-        .gallery-overlay {
+        .promo-card .badge {
             position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: var(--transition);
-        }
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-        .gallery-overlay span {
+            top: 20px;
+            right: 20px;
+            background: #ef4444;
             color: var(--white);
-            font-weight: 500;
-            padding: 0.5rem 1rem;
-            border: 2px solid var(--white);
+            padding: 0.4rem 0.8rem;
             border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .promo-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .promo-card h3 {
+            color: var(--blue-1);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        .promo-card p {
+            font-size: 1rem;
+            color: var(--gray-3);
+            margin-bottom: 1rem;
+        }
+        .promo-card .discount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ef4444;
         }
 
         /* ---------- Секция отзывов ---------- */
         .reviews {
             max-width: var(--max-width);
-            margin: 4rem auto;
+            margin: 6rem auto;
             padding: 0 1rem;
         }
         .reviews h2 {
             text-align: center;
             color: var(--blue-1);
-            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
         }
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
         .review-card {
             background: var(--white);
-            border-radius: 0.8rem;
-            padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
         }
         .review-header {
             display: flex;
@@ -430,32 +566,34 @@
             margin-bottom: 1rem;
         }
         .review-avatar {
-            width: 50px;
-            height: 50px;
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
             background: var(--blue-2);
             color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            font-size: 1.2rem;
+            font-weight: 700;
+            font-size: 1.3rem;
         }
         .review-author {
             font-weight: 600;
             color: var(--blue-1);
+            font-size: 1.1rem;
         }
         .review-car {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--gray-3);
         }
         .review-stars {
             color: #fbbf24;
-            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
         }
         .review-text {
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 1rem;
+            line-height: 1.7;
             color: var(--gray-3);
             font-style: italic;
         }
@@ -463,13 +601,14 @@
         /* ---------- FAQ секция ---------- */
         .faq {
             max-width: var(--max-width);
-            margin: 4rem auto;
+            margin: 6rem auto;
             padding: 0 1rem;
         }
         .faq h2 {
             text-align: center;
             color: var(--blue-1);
-            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
         }
         .faq-list {
             max-width: 800px;
@@ -477,14 +616,15 @@
         }
         .faq-item {
             background: var(--white);
-            border-radius: 0.8rem;
+            border-radius: 1rem;
             margin-bottom: 1rem;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
         }
         .faq-question {
-            padding: 1.2rem 1.5rem;
+            padding: 1.5rem 2rem;
             font-weight: 600;
+            font-size: 1.05rem;
             color: var(--blue-1);
             cursor: pointer;
             display: flex;
@@ -497,9 +637,10 @@
         }
         .faq-question::after {
             content: "+";
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             color: var(--blue-2);
             transition: var(--transition);
+            font-weight: 400;
         }
         .faq-item.active .faq-question::after {
             transform: rotate(45deg);
@@ -510,9 +651,10 @@
             transition: max-height .3s ease;
         }
         .faq-answer p {
-            padding: 0 1.5rem 1.2rem;
+            padding: 0 2rem 1.5rem;
+            font-size: 1rem;
             color: var(--gray-3);
-            line-height: 1.6;
+            line-height: 1.7;
         }
         .faq-item.active .faq-answer {
             max-height: 200px;
@@ -522,28 +664,30 @@
         .booking {
             background: var(--white);
             max-width: var(--max-width);
-            margin: 4rem auto;
-            padding: 3rem 2rem;
-            border-radius: 0.8rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+            margin: 6rem auto;
+            padding: 4rem 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08);
         }
         .booking h2 {
             text-align: center;
             color: var(--blue-1);
+            font-size: 2.2rem;
             margin-bottom: 0.5rem;
         }
         .booking > p {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
             color: var(--gray-3);
         }
         .booking-form {
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto;
         }
         .form-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
             margin-bottom: 1.5rem;
         }
@@ -552,16 +696,17 @@
             flex-direction: column;
         }
         .form-group label {
-            margin-bottom: 0.5rem;
-            font-weight: 500;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
             color: var(--blue-1);
+            font-size: 0.95rem;
         }
         .form-group input,
         .form-group select,
         .form-group textarea {
-            padding: 0.8rem 1rem;
+            padding: 0.9rem 1.1rem;
             border: 2px solid var(--gray-2);
-            border-radius: 0.5rem;
+            border-radius: 0.6rem;
             font-size: 1rem;
             font-family: inherit;
             transition: var(--transition);
@@ -574,68 +719,76 @@
         }
         .form-group textarea {
             resize: vertical;
-            min-height: 100px;
+            min-height: 120px;
         }
         .form-submit {
             text-align: center;
+            margin-top: 1rem;
         }
         .form-submit button {
             background: var(--blue-2);
             color: var(--white);
-            padding: 1rem 3rem;
+            padding: 1.1rem 3.5rem;
             border: none;
-            border-radius: 0.5rem;
+            border-radius: 0.6rem;
             font-size: 1.1rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: var(--transition);
         }
         .form-submit button:hover {
             background: var(--blue-1);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, .3);
         }
         .form-success {
             display: none;
             text-align: center;
-            padding: 2rem;
+            padding: 2.5rem;
             background: #dcfce7;
-            border-radius: 0.5rem;
+            border-radius: 0.6rem;
             color: #166534;
         }
         .form-success.show {
             display: block;
+        }
+        .form-success h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
         }
 
         /* ---------- Секция контактов ---------- */
         .contact {
             background: var(--blue-2);
             color: var(--white);
-            padding: 4rem 1rem;
+            padding: 5rem 1rem;
         }
         .contact .inner {
             max-width: var(--max-width);
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 2rem;
+            gap: 3rem;
             justify-content: space-between;
         }
         .contact h2 {
             width: 100%;
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             font-size: 2rem;
         }
         .contact .info {
-            flex: 1 1 260px;
+            flex: 1 1 280px;
         }
         .contact .info h3 {
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
         }
         .contact .info p,
         .contact .info a {
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.6rem;
             color: var(--white);
+            font-size: 1.05rem;
         }
         .contact .info a:hover {
             text-decoration: underline;
@@ -643,28 +796,28 @@
         .contact .social-links {
             display: flex;
             gap: 1rem;
-            margin-top: 1rem;
+            margin-top: 1.5rem;
         }
         .contact .social-links a {
-            width: 40px;
-            height: 40px;
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
             background: rgba(255,255,255,.2);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.3rem;
             transition: var(--transition);
-            font-size: 1.2rem;
         }
         .contact .social-links a:hover {
             background: rgba(255,255,255,.3);
             transform: translateY(-3px);
         }
         .contact .map {
-            flex: 1 1 260px;
-            min-height: 250px;
-            border: 2px solid var(--white);
-            border-radius: 0.5rem;
+            flex: 1 1 280px;
+            min-height: 280px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 0.6rem;
             overflow: hidden;
         }
         .contact .map iframe {
@@ -678,39 +831,48 @@
             background: var(--blue-1);
             color: var(--white);
             text-align: center;
-            padding: 1.5rem;
-            font-size: 0.9rem;
+            padding: 2rem;
         }
         footer .social-footer {
             display: flex;
             justify-content: center;
             gap: 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
         }
         footer .social-footer a {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: rgba(255,255,255,.1);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.1rem;
             transition: var(--transition);
-            font-size: 1rem;
         }
         footer .social-footer a:hover {
             background: rgba(255,255,255,.2);
+        }
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.9;
         }
 
         /* ---------- Адаптивность ---------- */
         @media (max-width: 768px) {
             .nav ul { gap: 1rem; }
-            .hero { padding: 5rem 1rem 6rem; }
-            .about { margin-top: -1rem; padding: 2rem 1.5rem; }
+            .hero { padding: 6rem 1rem 8rem; }
+            .about { margin-top: -2rem; padding: 3rem 1.5rem; }
             .contact .inner { flex-direction: column; align-items: stretch; }
             .nav .phone-btn { display: none; }
+            .theme-toggle {
+                bottom: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
             
-            /* Мобильное меню */
             .burger {
                 display: flex;
             }
@@ -718,16 +880,16 @@
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 80%;
-                max-width: 300px;
+                width: 85%;
+                max-width: 320px;
                 height: 100vh;
                 background: var(--white);
                 flex-direction: column;
                 justify-content: flex-start;
-                padding-top: 80px;
+                padding-top: 90px;
                 padding-left: 2rem;
-                gap: 1.5rem;
-                box-shadow: -4px 0 12px rgba(0,0,0,.1);
+                gap: 1.8rem;
+                box-shadow: -4px 0 20px rgba(0,0,0,.15);
                 transition: right .3s ease;
             }
             .nav ul.nav-links.active {
@@ -741,6 +903,9 @@
     </style>
 </head>
 <body>
+
+<!-- Переключатель темы -->
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
 
 <!-- Навигация -->
 <header>
@@ -757,7 +922,7 @@
             <li><a href="#advantages">Преимущества</a></li>
             <li><a href="#services">Услуги</a></li>
             <li><a href="#prices">Цены</a></li>
-            <li><a href="#gallery">Работы</a></li>
+            <li><a href="#promo">Акции</a></li>
             <li><a href="#reviews">Отзывы</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Контакты</a></li>
@@ -767,43 +932,43 @@
 
 <!-- Главный блок -->
 <section id="hero" class="hero">
-    <h1>Ваш автомобиль – в надежных руках!</h1>
-    <p>Профессиональный автосервис «ЛАДА‑РЕНО». Качество, которое вы заслуживаете.</p>
-    <a href="#booking" class="cta">Записаться онлайн</a>
-    <a href="tel:+74951234567" class="cta cta-outline">Позвонить сейчас</a>
+    <h1>Ваш автомобиль – в надёжных руках!</h1>
+    <p>Профессиональный автосервис «ЛАДА‑РЕНО». Качество, которое вы заслуживаете. Более 18 лет опыта и тысячи довольных клиентов.</p>
+    <a href="#booking" class="cta" data-aos="fade-up">Записаться онлайн</a>
+    <a href="tel:+74951234567" class="cta cta-outline" data-aos="fade-up" data-aos-delay="100">Позвонить сейчас</a>
 </section>
 
 <!-- Секция преимуществ -->
 <section id="advantages" class="advantages">
-    <h2>Почему выбирают нас</h2>
+    <h2 data-aos="fade-up">Почему выбирают нас</h2>
     <div class="advantages-grid">
-        <div class="advantage-card">
+        <div class="advantage-card" data-aos="fade-up" data-aos-delay="0">
             <div class="icon">🛠️</div>
             <h3>Опыт с 2005 года</h3>
             <p>Более 18 лет успешной работы на рынке автосервисных услуг</p>
         </div>
-        <div class="advantage-card">
+        <div class="advantage-card" data-aos="fade-up" data-aos-delay="100">
             <div class="icon">👨‍🔧</div>
             <h3>Сертифицированные мастера</h3>
             <p>Квалифицированные специалисты с профессиональным образованием</p>
         </div>
-        <div class="advantage-card">
+        <div class="advantage-card" data-aos="fade-up" data-aos-delay="200">
             <div class="icon">🛡️</div>
             <h3>Гарантия на работы</h3>
-            <p>Даем официальную гарантию на все виды выполняемых работ</p>
+            <p>Официальная гарантия от 6 месяцев до 1 года на все виды работ</p>
         </div>
-        <div class="advantage-card">
+        <div class="advantage-card" data-aos="fade-up" data-aos-delay="300">
             <div class="icon">⚙️</div>
             <h3>Современное оборудование</h3>
-            <p>Используем новейшее диагностическое и ремонтное оборудование</p>
+            <p>Новейшее диагностическое и ремонтное оборудование</p>
         </div>
     </div>
 </section>
 
 <!-- О компании -->
 <section id="about" class="about">
-    <h2>О компании</h2>
-    <p>
+    <h2 data-aos="fade-up">О компании</h2>
+    <p data-aos="fade-up">
         С 2005 года автосервис «ЛАДА‑РЕНО» обслуживает автомобили всех марок в городе.
         Мы начинали как небольшая мастерская, а сегодня – это современный центр
         технического обслуживания, где работают только сертифицированные специалисты.
@@ -814,42 +979,38 @@
 
 <!-- Услуги -->
 <section id="services" class="services">
-    <h2>Наши услуги</h2>
+    <h2 data-aos="fade-up">Наши услуги</h2>
     <div class="service-list">
-        <!-- Услуга 1 -->
-        <div class="service-card">
-            <img src="https://avatars.mds.yandex.net/get-altay/4581272/2a0000017a7af08a6ed30ebdb86bcd517556/XXL_height"
-                 alt="Диагностика">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+            <img src="https://avatars.mds.yandex.net/get-altay/4581272/2a0000017a7af08a6ed30ebdb86bcd517556/XXL_height" alt="Диагностика">
             <div class="content">
                 <h3>Компьютерная диагностика</h3>
                 <p>Быстрое выявление неисправностей с помощью современного диагностического оборудования.</p>
+                <div class="price">от 1 500 ₽</div>
             </div>
         </div>
-        <!-- Услуга 2 -->
-        <div class="service-card">
-            <img src="https://cdn.shopify.com/s/files/1/0581/4691/4470/files/nt604_elite_ABS_system.jpg?v=1722068713"
-                 alt="Тормозная система">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://cdn.shopify.com/s/files/1/0581/4691/4470/files/nt604_elite_ABS_system.jpg?v=1722068713" alt="Тормозная система">
             <div class="content">
                 <h3>Тормозная система</h3>
                 <p>Профессиональная проверка, замена колодок и ремонт тормозных механизмов.</p>
+                <div class="price">от 3 500 ₽</div>
             </div>
         </div>
-        <!-- Услуга 3 -->
-        <div class="service-card">
-            <img src="https://avatars.mds.yandex.net/i?id=7ded0386d6624af51b31774630d67d9d_l-4568431-images-thumbs&n=13"
-                 alt="Кузовной ремонт">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://avatars.mds.yandex.net/i?id=7ded0386d6624af51b31774630d67d9d_l-4568431-images-thumbs&n=13" alt="Кузовной ремонт">
             <div class="content">
                 <h3>Кузовной ремонт</h3>
                 <p>Восстановление формы, покраска и устранение следов аварийного воздействия.</p>
+                <div class="price">от 15 000 ₽</div>
             </div>
         </div>
-        <!-- Услуга 4 -->
-        <div class="service-card">
-            <img src="https://avatars.mds.yandex.net/get-ydo/4219998/2a00000188ece4abf5447484658585535d03/diploma"
-                 alt="Сервис кондиционеров">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://avatars.mds.yandex.net/get-ydo/4219998/2a00000188ece4abf5447484658585535d03/diploma" alt="Сервис кондиционеров">
             <div class="content">
                 <h3>Обслуживание кондиционеров</h3>
                 <p>Заправка, чистка и проверка систем климат‑контроля для вашего комфорта.</p>
+                <div class="price">от 2 500 ₽</div>
             </div>
         </div>
     </div>
@@ -857,8 +1018,8 @@
 
 <!-- Прайс-лист -->
 <section id="prices" class="prices">
-    <h2>Цены на услуги</h2>
-    <div class="price-table">
+    <h2 data-aos="fade-up">Цены на услуги</h2>
+    <div class="price-table" data-aos="fade-up">
         <div class="price-row">
             <div>
                 <div class="service-name">Компьютерная диагностика</div>
@@ -916,37 +1077,42 @@
             <div class="price-value">от 4 500 ₽</div>
         </div>
     </div>
-    <p class="price-note">* Точная стоимость определяется после осмотра автомобиля. Возможны скидки для постоянных клиентов.</p>
+    <p class="price-note" data-aos="fade-up">* Точная стоимость определяется после осмотра автомобиля. Возможны скидки для постоянных клиентов.</p>
 </section>
 
-<!-- Галерея работ -->
-<section id="gallery" class="gallery">
-    <h2>Наши работы</h2>
-    <div class="gallery-grid">
-        <div class="gallery-item">
-            <img src="https://avatars.mds.yandex.net/get-altay/4581272/2a0000017a7af08a6ed30ebdb86bcd517556/XXL_height" alt="Работа 1">
-            <div class="gallery-overlay"><span>Смотреть</span></div>
+<!-- Секция акций -->
+<section id="promo" class="promo">
+    <h2 data-aos="fade-up">Специальные предложения</h2>
+    <div class="promo-grid">
+        <div class="promo-card" data-aos="fade-up" data-aos-delay="0">
+            <span class="badge">ХИТ</span>
+            <div class="icon">🎉</div>
+            <h3>Скидка 15%</h3>
+            <p>На первое посещение для новых клиентов</p>
+            <div class="discount">-15%</div>
         </div>
-        <div class="gallery-item">
-            <img src="https://cdn.shopify.com/s/files/1/0581/4691/4470/files/nt604_elite_ABS_system.jpg?v=1722068713" alt="Работа 2">
-            <div class="gallery-overlay"><span>Смотреть</span></div>
+        <div class="promo-card" data-aos="fade-up" data-aos-delay="100">
+            <span class="badge">АКЦИЯ</span>
+            <div class="icon">🔧</div>
+            <h3>Диагностика бесплатно</h3>
+            <p>При заказе ремонта от 10 000 ₽</p>
+            <div class="discount">0 ₽</div>
         </div>
-        <div class="gallery-item">
-            <img src="https://avatars.mds.yandex.net/i?id=7ded0386d6624af51b31774630d67d9d_l-4568431-images-thumbs&n=13" alt="Работа 3">
-            <div class="gallery-overlay"><span>Смотреть</span></div>
-        </div>
-        <div class="gallery-item">
-            <img src="https://avatars.mds.yandex.net/get-ydo/4219998/2a00000188ece4abf5447484658585535d03/diploma" alt="Работа 4">
-            <div class="gallery-overlay"><span>Смотреть</span></div>
+        <div class="promo-card" data-aos="fade-up" data-aos-delay="200">
+            <span class="badge">ВЫГОДА</span>
+            <div class="icon">💰</div>
+            <h3>Скидка 10%</h3>
+            <p>Для пенсионеров и участников СВО</p>
+            <div class="discount">-10%</div>
         </div>
     </div>
 </section>
 
 <!-- Отзывы клиентов -->
 <section id="reviews" class="reviews">
-    <h2>Отзывы наших клиентов</h2>
+    <h2 data-aos="fade-up">Отзывы наших клиентов</h2>
     <div class="reviews-grid">
-        <div class="review-card">
+        <div class="review-card" data-aos="fade-up" data-aos-delay="0">
             <div class="review-header">
                 <div class="review-avatar">А</div>
                 <div>
@@ -957,7 +1123,7 @@
             <div class="review-stars">★★★★★</div>
             <p class="review-text">"Отличный автосервис! Быстро нашли неисправность, всё объяснили и показали. Цены адекватные, качество работы на высоте. Рекомендую!"</p>
         </div>
-        <div class="review-card">
+        <div class="review-card" data-aos="fade-up" data-aos-delay="100">
             <div class="review-header">
                 <div class="review-avatar">М</div>
                 <div>
@@ -966,9 +1132,9 @@
                 </div>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"Впервые обратилась и осталась очень довольна! Вежливый персонат, чистая приёмка, всё объяснили по ремонту. Сделали скидку постоянному клиенту. Спасибо!"</p>
+            <p class="review-text">"Впервые обратилась и осталась очень довольна! Вежливый персонат, чистая приёмка, всё объяснили по ремонту. Сделали скидку постоянному клиенту."</p>
         </div>
-        <div class="review-card">
+        <div class="review-card" data-aos="fade-up" data-aos-delay="200">
             <div class="review-header">
                 <div class="review-avatar">Д</div>
                 <div>
@@ -977,15 +1143,15 @@
                 </div>
             </div>
             <div class="review-stars">★★★★☆</div>
-            <p class="review-text">"Хороший сервис, делал кузовной ремонт после ДТП. Работой доволен, цвет подобрали идеально. Единственное - пришлось подождать запись на пару дней."</p>
+            <p class="review-text">"Хороший сервис, делал кузовной ремонт после ДТП. Работой доволен, цвет подобрали идеально. Пришлось подождать запись на пару дней."</p>
         </div>
     </div>
 </section>
 
 <!-- FAQ секция -->
 <section id="faq" class="faq">
-    <h2>Частые вопросы</h2>
-    <div class="faq-list">
+    <h2 data-aos="fade-up">Частые вопросы</h2>
+    <div class="faq-list" data-aos="fade-up">
         <div class="faq-item">
             <div class="faq-question">Сколько времени занимает компьютерная диагностика?</div>
             <div class="faq-answer"><p>Компьютерная диагностика занимает от 30 минут до 1 часа в зависимости от сложности выявленных неисправностей. Мы всегда называем точное время после первичного осмотра.</p></div>
@@ -1011,8 +1177,8 @@
 
 <!-- Форма записи -->
 <section id="booking" class="booking">
-    <h2>Записаться на обслуживание</h2>
-    <p>Оставьте заявку и наш мастер свяжется с вами в ближайшее время</p>
+    <h2 data-aos="fade-up">Записаться на обслуживание</h2>
+    <p data-aos="fade-up">Оставьте заявку и наш мастер свяжется с вами в ближайшее время</p>
     
     <form class="booking-form" id="bookingForm">
         <div class="form-row">
@@ -1095,7 +1261,36 @@
     <p>© 2026 ЛАДА‑РЕНО. Все права защищены.</p>
 </footer>
 
+<!-- AOS Animation Library -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
 <script>
+    // Инициализация AOS анимаций
+    AOS.init({
+        duration: 800,
+        easing: 'ease-out',
+        once: true,
+        offset: 50
+    });
+
+    // Переключатель темы
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    // Проверка сохранённой темы
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        body.classList.add('dark-theme');
+        themeToggle.textContent = '☀️';
+    }
+    
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-theme');
+        const isDark = body.classList.contains('dark-theme');
+        themeToggle.textContent = isDark ? '☀️' : '🌙';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
     // Мобильное меню
     const burger = document.querySelector('.burger');
     const navLinks = document.querySelector('.nav-links');
@@ -1145,12 +1340,10 @@
             const item = question.parentElement;
             const isActive = item.classList.contains('active');
             
-            // Закрыть все другие элементы
             document.querySelectorAll('.faq-item').forEach(faq => {
                 faq.classList.remove('active');
             });
             
-            // Открыть текущий если он был неактивен
             if (!isActive) {
                 item.classList.add('active');
             }
