@@ -24,141 +24,41 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        /* ---------- Переменные ---------- */
+        /* ---------- Тёмная тема (только ночной режим) ---------- */
         :root {
             --blue-1: #1e3a8a;
             --blue-2: #3b82f6;
-            --gray-1: #f5f5f5;
-            --gray-2: #e5e7eb;
-            --gray-3: #6b7280;
-            --white: #ffffff;
-            --max-width: 1200px;
-            --transition: .3s ease;
-            
-            /* Тёмная тема */
             --dark-bg: #0f172a;
             --dark-card: #1e293b;
             --dark-text: #e2e8f0;
             --dark-text-muted: #94a3b8;
+            --max-width: 1200px;
+            --transition: .3s ease;
         }
 
-        /* ---------- Тёмная тема ---------- */
-        body.dark-theme {
-            background: var(--dark-bg);
-            color: var(--dark-text);
-        }
-        body.dark-theme .nav,
-        body.dark-theme .advantage-card,
-        body.dark-theme .about,
-        body.dark-theme .service-card,
-        body.dark-theme .price-table,
-        body.dark-theme .review-card,
-        body.dark-theme .faq-item,
-        body.dark-theme .booking,
-        body.dark-theme .promo-card {
-            background: var(--dark-card);
-        }
-        body.dark-theme .nav ul li a,
-        body.dark-theme .price-row .service-name,
-        body.dark-theme .review-author,
-        body.dark-theme .faq-question,
-        body.dark-theme .form-group label,
-        body.dark-theme .advantage-card h3,
-        body.dark-theme .service-card h3,
-        body.dark-theme .prices h2,
-        body.dark-theme .about h2,
-        body.dark-theme .services h2,
-        body.dark-theme .reviews h2,
-        body.dark-theme .faq h2,
-        body.dark-theme .booking h2,
-        body.dark-theme .promo h2,
-        body.dark-theme .nav .logo {
-            color: var(--dark-text);
-        }
-        body.dark-theme .nav {
-            background: var(--dark-card);
-        }
-        body.dark-theme .price-row,
-        body.dark-theme .faq-item {
-            border-color: rgba(255,255,255,.1);
-        }
-        body.dark-theme .price-row:hover {
-            background: rgba(255,255,255,.05);
-        }
-        body.dark-theme .review-text,
-        body.dark-theme .price-row .service-desc,
-        body.dark-theme .advantage-card p,
-        body.dark-theme .service-card p,
-        body.dark-theme .faq-answer p,
-        body.dark-theme .form-success,
-        body.dark-theme .price-note {
-            color: var(--dark-text-muted);
-        }
-        body.dark-theme .burger span {
-            background: var(--dark-text);
-        }
-        body.dark-theme .nav ul.nav-links {
-            background: var(--dark-card);
-        }
-        body.dark-theme .nav ul.nav-links li a {
-            color: var(--dark-text);
-        }
-        body.dark-theme .form-group input,
-        body.dark-theme .form-group select,
-        body.dark-theme .form-group textarea {
-            background: var(--dark-bg);
-            border-color: rgba(255,255,255,.2);
-            color: var(--dark-text);
-        }
-        body.dark-theme .review-avatar {
-            background: var(--blue-2);
-        }
-        body.dark-theme .faq-question:hover {
-            background: rgba(255,255,255,.05);
-        }
-
-        /* ---------- Переключатель темы ---------- */
-        .theme-toggle {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--blue-2);
-            color: var(--white);
-            border: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,.2);
-            transition: var(--transition);
-        }
-        .theme-toggle:hover {
-            transform: scale(1.1);
-        }
-
-        /* ---------- Общие стили ---------- */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
         body {
+            background: var(--dark-bg);
+            color: var(--dark-text);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.7;
-            color: var(--gray-3);
-            background: var(--gray-1);
             font-size: 16px;
+            margin: 0;
+            padding: 0;
         }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         a { text-decoration: none; color: inherit; transition: var(--transition); }
         img { max-width: 100%; display: block; }
         h1, h2, h3, h4 { line-height: 1.3; font-weight: 700; }
         p { line-height: 1.7; }
 
-        /* ---------- Шапка (sticky navigation) ---------- */
+        /* ---------- Шапка ---------- */
         header {
             position: sticky;
             top: 0;
-            background: var(--white);
-            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+            background: var(--dark-card);
+            box-shadow: 0 2px 4px rgba(0,0,0,.3);
             z-index: 1000;
         }
         .nav {
@@ -172,8 +72,7 @@
         .nav .logo {
             font-size: 1.6rem;
             font-weight: 800;
-            color: var(--blue-1);
-            letter-spacing: -0.5px;
+            color: var(--dark-text);
         }
         .nav ul {
             list-style: none;
@@ -183,7 +82,7 @@
         .nav ul li a {
             font-weight: 600;
             font-size: 0.95rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
             transition: var(--transition);
         }
         .nav ul li a:hover {
@@ -222,7 +121,7 @@
         .burger span {
             width: 100%;
             height: 3px;
-            background: var(--blue-1);
+            background: var(--dark-text);
             border-radius: 3px;
             transition: var(--transition);
             transform-origin: center;
@@ -237,7 +136,7 @@
             transform: rotate(-45deg) translate(6px, -6px);
         }
 
-        /* ---------- Главный блок (Hero) ---------- */
+        /* ---------- Hero ---------- */
         .hero {
             position: relative;
             background-image: url('https://bestznak.ru/content/front/insurance_tmp1/images/sites_pages_photos/5/33/c53f53c-b.jpg');
@@ -274,19 +173,18 @@
         }
         .hero .cta {
             display: inline-block;
-            background: var(--white);
-            color: var(--blue-1);
+            background: var(--blue-2);
+            color: var(--white);
             padding: 1rem 2.5rem;
             border-radius: 0.6rem;
             font-weight: 700;
             font-size: 1.05rem;
             transition: var(--transition);
-            text-shadow: none;
             margin: 0.5rem;
             box-shadow: 0 4px 15px rgba(0,0,0,.2);
         }
         .hero .cta:hover {
-            background: var(--gray-2);
+            background: var(--blue-1);
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(0,0,0,.3);
         }
@@ -300,7 +198,7 @@
             color: var(--blue-1);
         }
 
-        /* ---------- Секция преимуществ ---------- */
+        /* ---------- Преимущества ---------- */
         .advantages {
             max-width: var(--max-width);
             margin: 6rem auto;
@@ -308,7 +206,7 @@
         }
         .advantages h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
@@ -318,43 +216,43 @@
             gap: 2rem;
         }
         .advantage-card {
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
             padding: 2.5rem 2rem;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
             transition: var(--transition);
         }
         .advantage-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 12px 30px rgba(0,0,0,.15);
+            box-shadow: 0 12px 30px rgba(0,0,0,.3);
         }
         .advantage-card .icon {
             font-size: 3.5rem;
             margin-bottom: 1.2rem;
         }
         .advantage-card h3 {
-            color: var(--blue-1);
+            color: var(--dark-text);
             margin-bottom: 1rem;
             font-size: 1.2rem;
         }
         .advantage-card p {
             font-size: 1rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
         }
 
-        /* ---------- Секция "О компании" ---------- */
+        /* ---------- О компании ---------- */
         .about {
             max-width: var(--max-width);
             margin: -3rem auto 6rem;
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
             padding: 4rem 3rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,.2);
         }
         .about h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 1.5rem;
         }
@@ -363,9 +261,10 @@
             margin: 0 auto;
             font-size: 1.1rem;
             line-height: 1.9;
+            color: var(--dark-text-muted);
         }
 
-        /* ---------- Секция услуг ---------- */
+        /* ---------- Услуги ---------- */
         .services {
             max-width: var(--max-width);
             margin: 6rem auto;
@@ -373,7 +272,7 @@
         }
         .services h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
@@ -383,17 +282,17 @@
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         }
         .service-card {
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
             transition: var(--transition);
             display: flex;
             flex-direction: column;
         }
         .service-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
         }
         .service-card img {
             height: 200px;
@@ -406,12 +305,12 @@
         }
         .service-card h3 {
             margin-bottom: 0.8rem;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 1.25rem;
         }
         .service-card p {
             font-size: 1rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
         }
         .service-card .price {
             margin-top: 1.2rem;
@@ -428,37 +327,37 @@
         }
         .prices h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
         .price-table {
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
         }
         .price-row {
             display: grid;
             grid-template-columns: 1fr auto;
             padding: 1.3rem 2rem;
-            border-bottom: 1px solid var(--gray-2);
+            border-bottom: 1px solid rgba(255,255,255,.1);
             align-items: center;
         }
         .price-row:last-child {
             border-bottom: none;
         }
         .price-row:hover {
-            background: var(--gray-1);
+            background: rgba(255,255,255,.05);
         }
         .price-row .service-name {
             font-weight: 600;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 1.05rem;
         }
         .price-row .service-desc {
             font-size: 0.9rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
             margin-top: 0.3rem;
         }
         .price-row .price-value {
@@ -471,10 +370,10 @@
             text-align: center;
             margin-top: 1.5rem;
             font-size: 0.95rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
         }
 
-        /* ---------- Секция акций ---------- */
+        /* ---------- Акции ---------- */
         .promo {
             max-width: var(--max-width);
             margin: 6rem auto;
@@ -482,7 +381,7 @@
         }
         .promo h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
@@ -492,42 +391,44 @@
             gap: 2rem;
         }
         .promo-card {
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
-            padding: 2.5rem 2rem;
+            padding: 0;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
-            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
             overflow: hidden;
             transition: var(--transition);
         }
         .promo-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0,0,0,.15);
+            box-shadow: 0 12px 30px rgba(0,0,0,.3);
+        }
+        .promo-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .promo-card .promo-content {
+            padding: 1.5rem 1.5rem 2rem;
         }
         .promo-card .badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
+            display: inline-block;
             background: #ef4444;
             color: var(--white);
             padding: 0.4rem 0.8rem;
             border-radius: 0.5rem;
             font-size: 0.8rem;
             font-weight: 700;
-        }
-        .promo-card .icon {
-            font-size: 3rem;
             margin-bottom: 1rem;
         }
         .promo-card h3 {
-            color: var(--blue-1);
+            color: var(--dark-text);
             margin-bottom: 0.8rem;
             font-size: 1.3rem;
         }
         .promo-card p {
             font-size: 1rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
             margin-bottom: 1rem;
         }
         .promo-card .discount {
@@ -536,7 +437,7 @@
             color: #ef4444;
         }
 
-        /* ---------- Секция отзывов ---------- */
+        /* ---------- Отзывы ---------- */
         .reviews {
             max-width: var(--max-width);
             margin: 6rem auto;
@@ -544,7 +445,7 @@
         }
         .reviews h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
@@ -554,10 +455,10 @@
             gap: 2rem;
         }
         .review-card {
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
             padding: 2rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
         }
         .review-header {
             display: flex;
@@ -579,12 +480,12 @@
         }
         .review-author {
             font-weight: 600;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 1.1rem;
         }
         .review-car {
             font-size: 0.9rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
         }
         .review-stars {
             color: #fbbf24;
@@ -594,11 +495,11 @@
         .review-text {
             font-size: 1rem;
             line-height: 1.7;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
             font-style: italic;
         }
 
-        /* ---------- FAQ секция ---------- */
+        /* ---------- FAQ ---------- */
         .faq {
             max-width: var(--max-width);
             margin: 6rem auto;
@@ -606,7 +507,7 @@
         }
         .faq h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
@@ -615,17 +516,17 @@
             margin: 0 auto;
         }
         .faq-item {
-            background: var(--white);
+            background: var(--dark-card);
             border-radius: 1rem;
             margin-bottom: 1rem;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
         }
         .faq-question {
             padding: 1.5rem 2rem;
             font-weight: 600;
             font-size: 1.05rem;
-            color: var(--blue-1);
+            color: var(--dark-text);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -633,7 +534,7 @@
             transition: var(--transition);
         }
         .faq-question:hover {
-            background: var(--gray-1);
+            background: rgba(255,255,255,.05);
         }
         .faq-question::after {
             content: "+";
@@ -653,25 +554,25 @@
         .faq-answer p {
             padding: 0 2rem 1.5rem;
             font-size: 1rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
             line-height: 1.7;
         }
         .faq-item.active .faq-answer {
             max-height: 200px;
         }
 
-        /* ---------- Секция формы записи ---------- */
+        /* ---------- Форма ---------- */
         .booking {
-            background: var(--white);
+            background: var(--dark-card);
             max-width: var(--max-width);
             margin: 6rem auto;
             padding: 4rem 3rem;
             border-radius: 1rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,.2);
         }
         .booking h2 {
             text-align: center;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 2.2rem;
             margin-bottom: 0.5rem;
         }
@@ -679,7 +580,7 @@
             text-align: center;
             margin-bottom: 2.5rem;
             font-size: 1.1rem;
-            color: var(--gray-3);
+            color: var(--dark-text-muted);
         }
         .booking-form {
             max-width: 650px;
@@ -698,18 +599,20 @@
         .form-group label {
             margin-bottom: 0.6rem;
             font-weight: 600;
-            color: var(--blue-1);
+            color: var(--dark-text);
             font-size: 0.95rem;
         }
         .form-group input,
         .form-group select,
         .form-group textarea {
             padding: 0.9rem 1.1rem;
-            border: 2px solid var(--gray-2);
+            border: 2px solid rgba(255,255,255,.2);
             border-radius: 0.6rem;
             font-size: 1rem;
             font-family: inherit;
             transition: var(--transition);
+            background: var(--dark-bg);
+            color: var(--dark-text);
         }
         .form-group input:focus,
         .form-group select:focus,
@@ -745,9 +648,9 @@
             display: none;
             text-align: center;
             padding: 2.5rem;
-            background: #dcfce7;
+            background: rgba(34, 197, 94, .2);
             border-radius: 0.6rem;
-            color: #166534;
+            color: #22c55e;
         }
         .form-success.show {
             display: block;
@@ -757,9 +660,9 @@
             margin-bottom: 0.5rem;
         }
 
-        /* ---------- Секция контактов ---------- */
+        /* ---------- Контакты ---------- */
         .contact {
-            background: var(--blue-2);
+            background: var(--dark-card);
             color: var(--white);
             padding: 5rem 1rem;
         }
@@ -783,11 +686,12 @@
         .contact .info h3 {
             margin-bottom: 1rem;
             font-size: 1.3rem;
+            color: var(--dark-text);
         }
         .contact .info p,
         .contact .info a {
             margin-bottom: 0.6rem;
-            color: var(--white);
+            color: var(--dark-text-muted);
             font-size: 1.05rem;
         }
         .contact .info a:hover {
@@ -802,7 +706,7 @@
             width: 45px;
             height: 45px;
             border-radius: 50%;
-            background: rgba(255,255,255,.2);
+            background: rgba(255,255,255,.1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -810,13 +714,13 @@
             transition: var(--transition);
         }
         .contact .social-links a:hover {
-            background: rgba(255,255,255,.3);
+            background: rgba(255,255,255,.2);
             transform: translateY(-3px);
         }
         .contact .map {
             flex: 1 1 280px;
             min-height: 280px;
-            border: 2px solid rgba(255,255,255,.3);
+            border: 2px solid rgba(255,255,255,.2);
             border-radius: 0.6rem;
             overflow: hidden;
         }
@@ -828,8 +732,8 @@
 
         /* ---------- Подвал ---------- */
         footer {
-            background: var(--blue-1);
-            color: var(--white);
+            background: var(--dark-card);
+            color: var(--dark-text-muted);
             text-align: center;
             padding: 2rem;
         }
@@ -855,7 +759,6 @@
         }
         footer p {
             font-size: 0.95rem;
-            opacity: 0.9;
         }
 
         /* ---------- Адаптивность ---------- */
@@ -865,13 +768,6 @@
             .about { margin-top: -2rem; padding: 3rem 1.5rem; }
             .contact .inner { flex-direction: column; align-items: stretch; }
             .nav .phone-btn { display: none; }
-            .theme-toggle {
-                bottom: 15px;
-                right: 15px;
-                width: 45px;
-                height: 45px;
-                font-size: 1.2rem;
-            }
             
             .burger {
                 display: flex;
@@ -883,13 +779,13 @@
                 width: 85%;
                 max-width: 320px;
                 height: 100vh;
-                background: var(--white);
+                background: var(--dark-card);
                 flex-direction: column;
                 justify-content: flex-start;
                 padding-top: 90px;
                 padding-left: 2rem;
                 gap: 1.8rem;
-                box-shadow: -4px 0 20px rgba(0,0,0,.15);
+                box-shadow: -4px 0 20px rgba(0,0,0,.3);
                 transition: right .3s ease;
             }
             .nav ul.nav-links.active {
@@ -897,15 +793,12 @@
             }
             .nav ul.nav-links li a {
                 font-size: 1.2rem;
-                color: var(--blue-1);
+                color: var(--dark-text);
             }
         }
     </style>
 </head>
 <body>
-
-<!-- Переключатель темы -->
-<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
 
 <!-- Навигация -->
 <header>
@@ -930,7 +823,7 @@
     </nav>
 </header>
 
-<!-- Главный блок -->
+<!-- Hero -->
 <section id="hero" class="hero">
     <h1>Ваш автомобиль – в надёжных руках!</h1>
     <p>Профессиональный автосервис «ЛАДА‑РЕНО». Качество, которое вы заслуживаете. Более 18 лет опыта и тысячи довольных клиентов.</p>
@@ -938,7 +831,7 @@
     <a href="tel:+74951234567" class="cta cta-outline" data-aos="fade-up" data-aos-delay="100">Позвонить сейчас</a>
 </section>
 
-<!-- Секция преимуществ -->
+<!-- Преимущества -->
 <section id="advantages" class="advantages">
     <h2 data-aos="fade-up">Почему выбирают нас</h2>
     <div class="advantages-grid">
@@ -1013,10 +906,26 @@
                 <div class="price">от 2 500 ₽</div>
             </div>
         </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+            <img src="Замена технических жидкостей.jpg" alt="Замена технических жидкостей">
+            <div class="content">
+                <h3>Замена технических жидкостей</h3>
+                <p>Замена масла, охлаждающей жидкости, тормозной жидкости и других технических жидкостей.</p>
+                <div class="price">от 2 000 ₽</div>
+            </div>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+            <img src="Ремонт подвески.jpg" alt="Ремонт подвески">
+            <div class="content">
+                <h3>Ремонт подвески</h3>
+                <p>Диагностика и ремонт амортизаторов, шаровых опор, рычагов, сайлентблоков.</p>
+                <div class="price">от 4 500 ₽</div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Прайс-лист -->
+<!-- Прайс -->
 <section id="prices" class="prices">
     <h2 data-aos="fade-up">Цены на услуги</h2>
     <div class="price-table" data-aos="fade-up">
@@ -1080,35 +989,41 @@
     <p class="price-note" data-aos="fade-up">* Точная стоимость определяется после осмотра автомобиля. Возможны скидки для постоянных клиентов.</p>
 </section>
 
-<!-- Секция акций -->
+<!-- Акции -->
 <section id="promo" class="promo">
     <h2 data-aos="fade-up">Специальные предложения</h2>
     <div class="promo-grid">
         <div class="promo-card" data-aos="fade-up" data-aos-delay="0">
-            <span class="badge">ХИТ</span>
-            <div class="icon">🎉</div>
-            <h3>Скидка 15%</h3>
-            <p>На первое посещение для новых клиентов</p>
-            <div class="discount">-15%</div>
+            <img src="Первое посещение.jpg" alt="Первое посещение">
+            <div class="promo-content">
+                <span class="badge">ХИТ</span>
+                <h3>Скидка 15%</h3>
+                <p>На первое посещение для новых клиентов</p>
+                <div class="discount">-15%</div>
+            </div>
         </div>
         <div class="promo-card" data-aos="fade-up" data-aos-delay="100">
-            <span class="badge">АКЦИЯ</span>
-            <div class="icon">🔧</div>
-            <h3>Диагностика бесплатно</h3>
-            <p>При заказе ремонта от 10 000 ₽</p>
-            <div class="discount">0 ₽</div>
+            <img src="Диагностика бесплатно.webp" alt="Диагностика бесплатно">
+            <div class="promo-content">
+                <span class="badge">АКЦИЯ</span>
+                <h3>Диагностика бесплатно</h3>
+                <p>При заказе ремонта от 10 000 ₽</p>
+                <div class="discount">0 ₽</div>
+            </div>
         </div>
         <div class="promo-card" data-aos="fade-up" data-aos-delay="200">
-            <span class="badge">ВЫГОДА</span>
-            <div class="icon">💰</div>
-            <h3>Скидка 10%</h3>
-            <p>Для пенсионеров и участников СВО</p>
-            <div class="discount">-10%</div>
+            <img src="Скидка пенсионерам и участникам СВО.webp" alt="Скидка пенсионерам">
+            <div class="promo-content">
+                <span class="badge">ВЫГОДА</span>
+                <h3>Скидка 10%</h3>
+                <p>Для пенсионеров и участников СВО</p>
+                <div class="discount">-10%</div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Отзывы клиентов -->
+<!-- Отзывы -->
 <section id="reviews" class="reviews">
     <h2 data-aos="fade-up">Отзывы наших клиентов</h2>
     <div class="reviews-grid">
@@ -1148,7 +1063,7 @@
     </div>
 </section>
 
-<!-- FAQ секция -->
+<!-- FAQ -->
 <section id="faq" class="faq">
     <h2 data-aos="fade-up">Частые вопросы</h2>
     <div class="faq-list" data-aos="fade-up">
@@ -1175,7 +1090,7 @@
     </div>
 </section>
 
-<!-- Форма записи -->
+<!-- Форма -->
 <section id="booking" class="booking">
     <h2 data-aos="fade-up">Записаться на обслуживание</h2>
     <p data-aos="fade-up">Оставьте заявку и наш мастер свяжется с вами в ближайшее время</p>
@@ -1271,24 +1186,6 @@
         easing: 'ease-out',
         once: true,
         offset: 50
-    });
-
-    // Переключатель темы
-    const themeToggle = document.getElementById('themeToggle');
-    const body = document.body;
-    
-    // Проверка сохранённой темы
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        body.classList.add('dark-theme');
-        themeToggle.textContent = '☀️';
-    }
-    
-    themeToggle.addEventListener('click', () => {
-        body.classList.toggle('dark-theme');
-        const isDark = body.classList.contains('dark-theme');
-        themeToggle.textContent = isDark ? '☀️' : '🌙';
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
 
     // Мобильное меню
