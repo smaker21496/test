@@ -24,7 +24,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        /* ---------- Тёмная тема (только ночной режим) ---------- */
+        /* ---------- Тёмная тема ---------- */
         :root {
             --blue-1: #1e3a8a;
             --blue-2: #3b82f6;
@@ -198,7 +198,7 @@
             color: var(--blue-1);
         }
 
-        /* ---------- Преимущества ---------- */
+        /* ---------- Преимущества (список) ---------- */
         .advantages {
             max-width: var(--max-width);
             margin: 6rem auto;
@@ -210,58 +210,76 @@
             font-size: 2.2rem;
             margin-bottom: 3rem;
         }
-        .advantages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2rem;
-        }
-        .advantage-card {
+        .advantages-single {
             background: var(--dark-card);
             border-radius: 1rem;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,.2);
-            transition: var(--transition);
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,.2);
+            max-width: 800px;
+            margin: 0 auto;
         }
-        .advantage-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 30px rgba(0,0,0,.3);
+        .advantages-list {
+            list-style: none;
         }
-        .advantage-card .icon {
-            font-size: 3.5rem;
-            margin-bottom: 1.2rem;
-        }
-        .advantage-card h3 {
+        .advantages-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+            font-size: 1.1rem;
             color: var(--dark-text);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
         }
-        .advantage-card p {
-            font-size: 1rem;
+        .advantages-list li:last-child {
+            border-bottom: none;
+        }
+        .advantages-list li span:first-child {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .advantages-list li span:last-child {
             color: var(--dark-text-muted);
         }
 
-        /* ---------- О компании ---------- */
+        /* ---------- О компании (с фоном) ---------- */
         .about {
-            max-width: var(--max-width);
+            position: relative;
+            background-image: url('О компании.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             margin: -3rem auto 6rem;
-            background: var(--dark-card);
-            border-radius: 1rem;
-            padding: 4rem 3rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,.2);
+            padding: 6rem 2rem;
+        }
+        .about::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 0;
+        }
+        .about > * {
+            position: relative;
+            z-index: 1;
+        }
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
         }
         .about h2 {
-            text-align: center;
-            color: var(--dark-text);
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,.3);
         }
         .about p {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             line-height: 1.9;
-            color: var(--dark-text-muted);
+            color: var(--white);
+            text-shadow: 0 1px 2px rgba(0,0,0,.2);
         }
 
         /* ---------- Услуги ---------- */
@@ -765,9 +783,11 @@
         @media (max-width: 768px) {
             .nav ul { gap: 1rem; }
             .hero { padding: 6rem 1rem 8rem; }
-            .about { margin-top: -2rem; padding: 3rem 1.5rem; }
+            .about { margin-top: 0; padding: 4rem 1.5rem; }
             .contact .inner { flex-direction: column; align-items: stretch; }
             .nav .phone-btn { display: none; }
+            .advantages-single { padding: 2rem; }
+            .advantages-list li { font-size: 1rem; flex-direction: column; gap: 0.5rem; }
             
             .burger {
                 display: flex;
@@ -831,43 +851,43 @@
     <a href="tel:+74951234567" class="cta cta-outline" data-aos="fade-up" data-aos-delay="100">Позвонить сейчас</a>
 </section>
 
-<!-- Преимущества -->
+<!-- Преимущества (один модуль со списком) -->
 <section id="advantages" class="advantages">
     <h2 data-aos="fade-up">Почему выбирают нас</h2>
-    <div class="advantages-grid">
-        <div class="advantage-card" data-aos="fade-up" data-aos-delay="0">
-            <div class="icon">🛠️</div>
-            <h3>Опыт с 2005 года</h3>
-            <p>Более 18 лет успешной работы на рынке автосервисных услуг</p>
-        </div>
-        <div class="advantage-card" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon">👨‍🔧</div>
-            <h3>Сертифицированные мастера</h3>
-            <p>Квалифицированные специалисты с профессиональным образованием</p>
-        </div>
-        <div class="advantage-card" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon">🛡️</div>
-            <h3>Гарантия на работы</h3>
-            <p>Официальная гарантия от 6 месяцев до 1 года на все виды работ</p>
-        </div>
-        <div class="advantage-card" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon">⚙️</div>
-            <h3>Современное оборудование</h3>
-            <p>Новейшее диагностическое и ремонтное оборудование</p>
-        </div>
+    <div class="advantages-single" data-aos="fade-up">
+        <ul class="advantages-list">
+            <li>
+                <span>🛠️</span>
+                <span>Опыт с 2005 года — более 18 лет успешной работы на рынке автосервисных услуг</span>
+            </li>
+            <li>
+                <span>👨‍🔧</span>
+                <span>Сертифицированные мастера — квалифицированные специалисты с профессиональным образованием</span>
+            </li>
+            <li>
+                <span>🛡️</span>
+                <span>Гарантия на работы — официальная гарантия от 6 месяцев до 1 года на все виды работ</span>
+            </li>
+            <li>
+                <span>⚙️</span>
+                <span>Современное оборудование — новейшее диагностическое и ремонтное оборудование</span>
+            </li>
+        </ul>
     </div>
 </section>
 
-<!-- О компании -->
+<!-- О компании (с фоном и размытием) -->
 <section id="about" class="about">
-    <h2 data-aos="fade-up">О компании</h2>
-    <p data-aos="fade-up">
-        С 2005 года автосервис «ЛАДА‑РЕНО» обслуживает автомобили всех марок в городе.
-        Мы начинали как небольшая мастерская, а сегодня – это современный центр
-        технического обслуживания, где работают только сертифицированные специалисты.
-        Наша миссия – обеспечить безопасность и комфорт каждому клиенту,
-        используя новейшее оборудование и оригинальные запчасти.
-    </p>
+    <div class="about-content">
+        <h2 data-aos="fade-up">О компании</h2>
+        <p data-aos="fade-up" data-aos-delay="100">
+            С 2005 года автосервис «ЛАДА‑РЕНО» обслуживает автомобили всех марок в городе.
+            Мы начинали как небольшая мастерская, а сегодня – это современный центр
+            технического обслуживания, где работают только сертифицированные специалисты.
+            Наша миссия – обеспечить безопасность и комфорт каждому клиенту,
+            используя новейшее оборудование и оригинальные запчасти.
+        </p>
+    </div>
 </section>
 
 <!-- Услуги -->
