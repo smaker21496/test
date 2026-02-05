@@ -2,8 +2,23 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>ЛАДА‑РЕНО – Специализированный автосервис</title>
+    <title>ЛАДА‑РЕНО – Специализированный автосервис | Профессиональное обслуживание автомобилей</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Автосервис ЛАДА‑РЕНО — профессиональное обслуживание автомобилей с 2005 года. Компьютерная диагностика, ремонт тормозной системы, кузовной ремонт, обслуживание кондиционеров. Гарантия на работы.">
+    <meta name="keywords" content="автосервис, ремонт авто, диагностика, кузовной ремонт, тормозная система, обслуживание кондиционеров, ЛАДА, РЕНО, автосервис Москва">
+    <meta name="author" content="ЛАДА‑РЕНО">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="ЛАДА‑РЕНО – Специализированный автосервис">
+    <meta property="og:description" content="Профессиональное обслуживание автомобилей с 2005 года. Качество, которое вы заслуживаете.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
     <style>
         /* ---------- Переменные ---------- */
         :root {
@@ -64,9 +79,38 @@
             color: var(--blue-2);
         }
 
-        /* ---------- Главный блок (Hero) ----------
-           Фоновое изображение задаётся через CSS, а не через <img>.
-           overlay делает текст читаемым на любой картинке. */
+        /* ---------- Бургер меню ---------- */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+        .burger span {
+            width: 100%;
+            height: 3px;
+            background: var(--blue-1);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ---------- Главный блок (Hero) ---------- */
         .hero {
             position: relative;
             background-image: url('https://bestznak.ru/content/front/insurance_tmp1/images/sites_pages_photos/5/33/c53f53c-b.jpg');
@@ -114,11 +158,51 @@
             transform: translateY(-3px);
         }
 
+        /* ---------- Секция преимуществ ---------- */
+        .advantages {
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        .advantages h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 2.5rem;
+        }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .advantage-card {
+            background: var(--white);
+            border-radius: 0.8rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,.12);
+        }
+        .advantage-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .advantage-card h3 {
+            color: var(--blue-1);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .advantage-card p {
+            font-size: 0.95rem;
+            color: var(--gray-3);
+        }
+
         /* ---------- Секция "О компании" ---------- */
         .about {
             max-width: var(--max-width);
-            /* Уменьшили отрицательный отступ, чтобы появился визуальный промежуток
-               между блоком hero и заголовком "О компании". */
             margin: -2rem auto 4rem;
             background: var(--white);
             border-radius: 0.8rem;
@@ -167,9 +251,9 @@
             box-shadow: 0 6px 16px rgba(0,0,0,.12);
         }
         .service-card img {
-            height: 180px;               /* фиксированная высота, чтобы карточки имели одинаковый размер */
-            width: 100%;                 /* гарантируем, что изображение растянется по всей ширине */
-            object-fit: cover;           /* сохраняем пропорции и обрезаем лишнее */
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
         }
         .service-card .content {
             padding: 1.2rem;
@@ -182,6 +266,153 @@
         .service-card p {
             font-size: 0.95rem;
             color: var(--gray-3);
+        }
+
+        /* ---------- Секция отзывов ---------- */
+        .reviews {
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+        .reviews h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 2.5rem;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .review-card {
+            background: var(--white);
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--blue-2);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .review-author {
+            font-weight: 600;
+            color: var(--blue-1);
+        }
+        .review-car {
+            font-size: 0.85rem;
+            color: var(--gray-3);
+        }
+        .review-stars {
+            color: #fbbf24;
+            margin-bottom: 0.8rem;
+        }
+        .review-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--gray-3);
+            font-style: italic;
+        }
+
+        /* ---------- Секция формы записи ---------- */
+        .booking {
+            background: var(--white);
+            max-width: var(--max-width);
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+        }
+        .booking h2 {
+            text-align: center;
+            color: var(--blue-1);
+            margin-bottom: 0.5rem;
+        }
+        .booking > p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--gray-3);
+        }
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--blue-1);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--gray-2);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue-2);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-submit {
+            text-align: center;
+        }
+        .form-submit button {
+            background: var(--blue-2);
+            color: var(--white);
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .form-submit button:hover {
+            background: var(--blue-1);
+            transform: translateY(-2px);
+        }
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #dcfce7;
+            border-radius: 0.5rem;
+            color: #166534;
+        }
+        .form-success.show {
+            display: block;
         }
 
         /* ---------- Секция контактов ---------- */
@@ -246,6 +477,34 @@
             .hero { padding: 5rem 1rem 6rem; }
             .about { margin-top: -1rem; padding: 2rem 1.5rem; }
             .contact .inner { flex-direction: column; align-items: stretch; }
+            
+            /* Мобильное меню */
+            .burger {
+                display: flex;
+            }
+            .nav ul.nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 80px;
+                padding-left: 2rem;
+                gap: 1.5rem;
+                box-shadow: -4px 0 12px rgba(0,0,0,.1);
+                transition: right .3s ease;
+            }
+            .nav ul.nav-links.active {
+                right: 0;
+            }
+            .nav ul.nav-links li a {
+                font-size: 1.2rem;
+                color: var(--blue-1);
+            }
         }
     </style>
 </head>
@@ -255,7 +514,12 @@
 <header>
     <nav class="nav" role="navigation" aria-label="Главное меню">
         <div class="logo">ЛАДА‑РЕНО</div>
-        <ul>
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links">
             <li><a href="#hero">Главная</a></li>
             <li><a href="#about">О компании</a></li>
             <li><a href="#services">Услуги</a></li>
@@ -268,7 +532,34 @@
 <section id="hero" class="hero">
     <h1>Ваш автомобиль – в надежных руках!</h1>
     <p>Профессиональный автосервис «ЛАДА‑РЕНО». Качество, которое вы заслуживаете.</p>
-    <a href="#contact" class="cta">Записаться онлайн</a>
+    <a href="#booking" class="cta">Записаться онлайн</a>
+</section>
+
+<!-- Секция преимуществ -->
+<section id="advantages" class="advantages">
+    <h2>Почему выбирают нас</h2>
+    <div class="advantages-grid">
+        <div class="advantage-card">
+            <div class="icon">🛠️</div>
+            <h3>Опыт с 2005 года</h3>
+            <p>Более 18 лет успешной работы на рынке автосервисных услуг</p>
+        </div>
+        <div class="advantage-card">
+            <div class="icon">👨‍🔧</div>
+            <h3>Сертифицированные мастера</h3>
+            <p>Квалифицированные специалисты с профессиональным образованием</p>
+        </div>
+        <div class="advantage-card">
+            <div class="icon">🛡️</div>
+            <h3>Гарантия на работы</h3>
+            <p>Даем официальную гарантию на все виды выполняемых работ</p>
+        </div>
+        <div class="advantage-card">
+            <div class="icon">⚙️</div>
+            <h3>Современное оборудование</h3>
+            <p>Используем новейшее диагностическое и ремонтное оборудование</p>
+        </div>
+    </div>
 </section>
 
 <!-- О компании -->
@@ -326,6 +617,94 @@
     </div>
 </section>
 
+<!-- Отзывы клиентов -->
+<section id="reviews" class="reviews">
+    <h2>Отзывы наших клиентов</h2>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-header">
+                <div class="review-avatar">А</div>
+                <div>
+                    <div class="review-author">Алексей Петров</div>
+                    <div class="review-car">Lada Vesta</div>
+                </div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Отличный автосервис! Быстро нашли неисправность, всё объяснили и показали. Цены адекватные, качество работы на высоте. Рекомендую!"</p>
+        </div>
+        <div class="review-card">
+            <div class="review-header">
+                <div class="review-avatar">М</div>
+                <div>
+                    <div class="review-author">Мария Смирнова</div>
+                    <div class="review-car">Renault Duster</div>
+                </div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Впервые обратилась и осталась очень довольна! Вежливый персонат, чистая приёмка, всё объяснили по ремонту. Сделали скидку постоянному клиенту. Спасибо!"</p>
+        </div>
+        <div class="review-card">
+            <div class="review-header">
+                <div class="review-avatar">Д</div>
+                <div>
+                    <div class="review-author">Дмитрий Волков</div>
+                    <div class="review-car">Lada XRAY</div>
+                </div>
+            </div>
+            <div class="review-stars">★★★★☆</div>
+            <p class="review-text">"Хороший сервис, делал кузовной ремонт после ДТП. Работой доволен, цвет подобрали идеально. Единственное - пришлось подождать запись на пару дней."</p>
+        </div>
+    </div>
+</section>
+
+<!-- Форма записи -->
+<section id="booking" class="booking">
+    <h2>Записаться на обслуживание</h2>
+    <p>Оставьте заявку и наш мастер свяжется с вами в ближайшее время</p>
+    
+    <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">Ваше имя *</label>
+                <input type="text" id="name" name="name" required placeholder="Иван Иванов">
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="car">Марка автомобиля *</label>
+                <input type="text" id="car" name="car" required placeholder="Lada Vesta">
+            </div>
+            <div class="form-group">
+                <label for="service">Услуга</label>
+                <select id="service" name="service">
+                    <option value="">Выберите услугу</option>
+                    <option value="diagnostics">Компьютерная диагностика</option>
+                    <option value="brakes">Тормозная система</option>
+                    <option value="body">Кузовной ремонт</option>
+                    <option value="ac">Обслуживание кондиционеров</option>
+                    <option value="other">Другая услуга</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" placeholder="Опишите проблему или удобное время визита..."></textarea>
+        </div>
+        <div class="form-submit">
+            <button type="submit">Записаться на приём</button>
+        </div>
+    </form>
+    
+    <div class="form-success" id="formSuccess">
+        <h3>✅ Спасибо за заявку!</h3>
+        <p>Наш мастер свяжется с вами в ближайшее время.</p>
+    </div>
+</section>
+
 <!-- Контакты -->
 <section id="contact" class="contact">
     <div class="inner">
@@ -352,6 +731,56 @@
 <footer>
     © 2026 ЛАДА‑РЕНО. Все права защищены.
 </footer>
+
+<script>
+    // Мобильное меню
+    const burger = document.querySelector('.burger');
+    const navLinks = document.querySelector('.nav-links');
+    
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        const expanded = burger.classList.contains('active');
+        burger.setAttribute('aria-expanded', expanded);
+    });
+    
+    // Закрытие меню при клике на ссылку
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            burger.classList.remove('active');
+            navLinks.classList.remove('active');
+            burger.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // Маска для телефона
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 0) {
+            if (value[0] === '7' || value[0] === '8') {
+                value = value.substring(1);
+            }
+            let formatted = '+7';
+            if (value.length > 0) formatted += ' (' + value.substring(0, 3);
+            if (value.length > 3) formatted += ') ' + value.substring(3, 6);
+            if (value.length > 6) formatted += '-' + value.substring(6, 8);
+            if (value.length > 8) formatted += '-' + value.substring(8, 10);
+            e.target.value = formatted;
+        }
+    });
+
+    // Обработка формы
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Здесь можно добавить отправку на сервер
+        // Пока просто показываем сообщение об успехе
+        
+        document.getElementById('bookingForm').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('show');
+    });
+</script>
 
 </body>
 </html>
